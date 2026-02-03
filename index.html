@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Test 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+  }
+
+  .card {
+    background: #fff;
+    width: 90%;
+    max-width: 420px;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease;
+    margin: 20px 0;
+  }
+
+  h1 {
+    text-align: center;
+    color: #ff4d6d;
+  }
+
+  p {
+    text-align: center;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff4d6d, #ff758c);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+
+  .question {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* Image fix */
+  .photo {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 15px 0;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .big-heart {
+    font-size: 60px;
+    text-align: center;
+    animation: heartbeat 1s infinite;
+  }
+
+  @keyframes heartbeat {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.2); }
+    60% { transform: scale(1); }
+  }
+
+  .kiss {
+    position: fixed;
+    font-size: 28px;
+    animation: kissFly 2.5s ease-out forwards;
+  }
+
+  @keyframes kissFly {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-250px); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- INTRO SCREEN -->
+<div class="card" id="intro">
+  <h1>Hi Prachi ❤️</h1>
+  <p>I found this cute Valentine’s compatibility test.</p>
+  <p>Ready to begin? 💕</p>
+  <button onclick="startQuiz()">Begin the Quiz 💘</button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="card hidden" id="quiz">
+  <h1>Valentine’s Quiz 💖</h1>
+
+  <div class="question">
+    <h3>1. Do you love Rishabh?</h3>
+    <label><input type="radio" name="q1"> Yes</label>
+    <label><input type="radio" name="q1"> Obviously yes</label>
+    <label><input type="radio" name="q1"> Yes × infinity</label>
+  </div>
+
+  <div class="question">
+    <h3>2. What will you do if Rishabh asks for a hug?</h3>
+    <label><input type="radio" name="q2"> Hug</label>
+    <label><input type="radio" name="q2"> Tight hug</label>
+    <label><input type="radio" name="q2"> Never let go</label>
+  </div>
+
+  <button onclick="showResult()">Submit 💘</button>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="card hidden" id="result">
+  <div class="big-heart">❤️</div>
+  <h1>Congratulations!</h1>
+  <p>You’re officially <b>Rishabh’s Valentine forever</b> 💕</p>
+
+  <img src="couple.jpg" class="photo" alt="Us ❤️">
+
+  <button onclick="sendKiss()">Send Kiss 😘</button>
+</div>
+
+<script>
+  function startQuiz() {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+  }
+
+  function showResult() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function sendKiss() {
+    for (let i = 0; i < 10; i++) {
+      let kiss = document.createElement("div");
+      kiss.className = "kiss";
+      kiss.innerHTML = "💋";
+      kiss.style.left = 40 + Math.random() * 20 + "vw";
+      kiss.style.bottom = "100px";
+      document.body.appendChild(kiss);
+      setTimeout(() => kiss.remove(), 2500);
+    }
+  }
+</script>
+
+</body>
+</html>
